@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b5f55">
+  <meta name="description" content="Potty Mouth helps students find, review, and suggest bathrooms across the SJSU campus.">
+  <title>Potty Mouth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="login-view" class="login-shell">
+    <div class="login-art" aria-hidden="true">
+      <div class="campus-mark">PM</div>
+      <div>
+        <p class="eyebrow light">SJSU CAMPUS ACCESS</p>
+        <h1>Find relief.<br>Skip the guesswork.</h1>
+        <p>Verified restroom details for every kind of campus day.</p>
+      </div>
+      <div class="art-pills">
+        <span>Accessible routes</span><span>Inclusive filters</span><span>Verified details</span>
+      </div>
+    </div>
+    <main class="login-panel">
+      <div class="mobile-brand"><span class="logo-box">PM</span> Potty Mouth</div>
+      <div class="login-card">
+        <p class="eyebrow">PROTOTYPE DEMO</p>
+        <h2>Welcome back</h2>
+        <p class="subtle">Sign in to search campus restrooms and report outdated information.</p>
+        <form id="login-form">
+          <label>Email
+            <input id="email" type="email" autocomplete="username" value="demo@sjsu.edu" required>
+          </label>
+          <label>Password
+            <div class="password-wrap">
+              <input id="password" type="password" autocomplete="current-password" value="Spartan123!" required>
+              <button class="text-btn" type="button" id="toggle-password">Show</button>
+            </div>
+          </label>
+          <div id="login-error" class="form-error" role="alert"></div>
+          <button class="btn primary full" type="submit">Sign in</button>
+        </form>
+        <div class="demo-box">
+          <strong>Demo accounts</strong>
+          <p>Student: <code>demo@sjsu.edu</code> / <code>Spartan123!</code></p>
+          <p>Reviewer: <code>facilities@sjsu.edu</code> / <code>Review123!</code></p>
+        </div>
+        <p class="fine-print">Campus SSO is simulated for this prototype. No real credentials are collected.</p>
+      </div>
+    </main>
+  </section>
+
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <a class="brand" href="#" data-nav="find"><span class="logo-box">PM</span><span>Potty Mouth</span></a>
+      <nav aria-label="Primary navigation">
+        <button class="nav-link active" data-nav="find">Find a restroom</button>
+        <button class="nav-link" data-nav="reports">My reports</button>
+        <button class="nav-link reviewer-only hidden" data-nav="review">Review queue <span id="queue-count" class="count">0</span></button>
+        <button class="nav-link" data-nav="about">About this prototype</button>
+      </nav>
+      <div class="user-menu">
+        <div><strong id="user-name">Demo Student</strong><span id="user-role">Student account</span></div>
+        <button class="avatar" id="logout" aria-label="Sign out">DS</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="find-page" class="page">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow light">SAN JOSÉ STATE UNIVERSITY</p>
+            <h1>Where do you need to go?</h1>
+            <p>Search by building or use a simulated campus location. Filter for the restroom that fits your needs.</p>
+          </div>
+          <div class="search-card">
+            <label class="search-label" for="search">Building or landmark</label>
+            <div class="search-row">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Try “library” or “Student Union”">
+              <button id="locate" class="btn secondary" type="button">Use my location</button>
+            </div>
+            <button id="found-bathroom" class="found-btn" type="button"><span>＋</span> I found a bathroom!</button>
+            <div class="quick-searches"><span>Popular:</span><button data-query="library">Library</button><button data-query="student union">Student Union</button><button data-query="engineering">Engineering</button></div>
+          </div>
+        </div>
+
+        <div class="content-wrap">
+          <aside class="filters" aria-label="Restroom filters">
+            <div class="filter-heading"><h2>Filters</h2><button id="clear-filters" class="text-btn">Clear all</button></div>
+            <fieldset>
+              <legend>Restroom type</legend>
+              <label><input type="checkbox" name="type" value="Gender-neutral"> Gender-neutral</label>
+              <label><input type="checkbox" name="type" value="Women’s"> Women’s</label>
+              <label><input type="checkbox" name="type" value="Men’s"> Men’s</label>
+            </fieldset>
+            <fieldset>
+              <legend>Access needs</legend>
+              <label><input id="accessible" type="checkbox"> Wheelchair accessible</label>
+              <label><input id="changing" type="checkbox"> Changing table</label>
+            </fieldset>
+            <div class="accuracy-note"><span>✓</span><p><strong>Source status matters</strong><br>Every listing shows its source and whether field verification is still needed.</p></div>
+          </aside>
+
+          <section class="results-area" aria-live="polite">
+            <div class="results-heading">
+              <div><p class="eyebrow">CAMPUS RESULTS</p><h2><span id="result-count">0</span> restrooms found</h2></div>
+              <label class="sort-label">Sort by
+                <select id="sort"><option value="distance">Nearest first</option><option value="verified">Recently verified</option><option value="building">Building A–Z</option></select>
+              </label>
+            </div>
+            <div id="location-banner" class="location-banner hidden"><span>●</span> Using simulated location near Tower Hall <button id="remove-location" class="text-btn">Remove</button></div>
+            <div id="results" class="results-list"></div>
+            <div id="empty-state" class="empty-state hidden"><div>⌕</div><h3>No matching restrooms</h3><p>Try removing a filter or searching for another campus building.</p><button class="btn secondary" id="empty-clear">Clear search</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="reports-page" class="page hidden page-narrow">
+        <div class="page-header"><p class="eyebrow">COMMUNITY QUALITY</p><h1>My correction reports</h1><p>Reports stay pending until an authorized reviewer verifies the information. They never change an official listing automatically.</p></div>
+        <div class="rule-banner"><span>🔒</span><div><strong>Publishing rule enforced</strong><p>Student accounts may submit evidence, but only a Facilities Reviewer can approve a change to official restroom data.</p></div></div>
+        <div id="my-reports" class="report-list"></div>
+      </section>
+
+      <section id="review-page" class="page hidden page-narrow">
+        <div class="page-header"><p class="eyebrow">AUTHORIZED STAFF</p><h1>Correction review queue</h1><p>Compare each report with the official record before approving or rejecting it.</p></div>
+        <div id="review-list" class="report-list"></div>
+      </section>
+
+      <section id="about-page" class="page hidden page-narrow">
+        <div class="page-header"><p class="eyebrow">SCOPE & HONESTY</p><h1>What this prototype proves</h1><p>Students can quickly find a suitable restroom and flag inaccurate details without publishing unverified information.</p></div>
+        <div class="about-grid">
+          <article><span class="about-icon">✓</span><h2>Working core slice</h2><ul><li>Building search and filters</li><li>Official-source location details</li><li>1–5 star bathroom reviews</li><li>“I found a bathroom!” submissions</li><li>Correction submission and staff review</li></ul></article>
+          <article><span class="about-icon">◇</span><h2>Simulated or stubbed</h2><ul><li>Campus SSO and user roles</li><li>Current device location</li><li>Walking distance and directions</li><li>Ratings and reports stored in this browser</li><li>Staff approval workflow</li></ul></article>
+          <article><span class="about-icon">→</span><h2>Deliberately out of scope</h2><ul><li>Real-time closure updates</li><li>Occupancy or wait-time sensors</li><li>Automatic publication of reports</li><li>Indoor turn-by-turn navigation</li><li>Public written comments</li></ul></article>
+        </div>
+        <div class="source-panel"><h2>Prototype data sources</h2><p>All-gender locations come from the <a href="https://www.sjsu.edu/pride/resources/trans-intersex/bathroom-map.php" target="_blank" rel="noopener">SJSU PRIDE Center bathroom map</a>. Selected men’s and women’s locations were interpreted from the <a href="https://www.sjsu.edu/fdo/docs/SJSU_Campus_Utilization_Report.pdf" target="_blank" rel="noopener">SJSU Campus Utilization Report</a>. The report contains older floor plans, so those entries are visibly marked for field verification.</p></div>
+      </section>
+    </main>
+    <footer><span>Potty Mouth · SJSU student prototype</span><span>Official-source data may be outdated; confirm conditions on site.</span></footer>
+  </div>
+
+  <dialog id="detail-dialog" class="modal"><div id="detail-content"></div></dialog>
+  <dialog id="report-dialog" class="modal">
+    <form id="report-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">REPORT A CORRECTION</p><h2 id="report-title">Bathroom listing</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="report-restroom-id">
+      <label>What needs correcting?
+        <select id="issue-type" required><option value="">Choose an issue</option><option>Location instructions</option><option>Accessibility information</option><option>Restroom type</option><option>Temporarily unavailable</option><option>Other</option></select>
+      </label>
+      <label>What did you observe?
+        <textarea id="issue-notes" rows="4" minlength="10" maxlength="400" placeholder="Describe exactly what you saw so staff can verify it." required></textarea>
+      </label>
+      <div class="modal-note">Your report will be marked <strong>Pending review</strong>. It will not change the official listing automatically.</div>
+      <div class="modal-actions"><button class="btn secondary" value="cancel">Cancel</button><button class="btn primary" id="submit-report" value="default">Submit for review</button></div>
+    </form>
+  </dialog>
+  <dialog id="found-dialog" class="modal">
+    <form id="found-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">COMMUNITY DISCOVERY</p><h2>I found a bathroom!</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <p class="subtle">Tell us exactly where it is. A Facilities Reviewer must verify it before it appears as an official listing.</p>
+      <div class="form-grid">
+        <label>Building name<input id="found-building" required placeholder="Example: Clark Hall"></label>
+        <label>Floor<input id="found-floor" required placeholder="Example: 3rd floor"></label>
+      </div>
+      <label>Bathroom type<select id="found-type" required><option value="">Choose a type</option><option>Gender-neutral</option><option>Women’s</option><option>Men’s</option></select></label>
+      <label>Exact location<textarea id="found-location" rows="3" minlength="8" maxlength="300" required placeholder="Room number, nearby landmark, hallway, or entrance"></textarea></label>
+      <label class="check-line"><input id="found-accessible" type="checkbox"> I observed wheelchair-accessible features</label>
+      <div class="modal-note">This creates a <strong>Pending new-location report</strong>. Community discoveries never publish automatically.</div>
+      <div class="modal-actions"><button class="btn secondary" value="cancel">Cancel</button><button class="btn primary" id="submit-found" value="default">Submit discovery</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
